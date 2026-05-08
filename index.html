@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 7: Cause / Effect Paragraphs</title>
+<style>
+/* ══════════════════════════════════════════
+   ROOT & RESET
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #1b2d4f;
+  --gold:   #c8922a;
+  --gold-lt:#fdf3e3;
+  --teal:   #0e6b5e;
+  --teal-lt:#e4f4f1;
+  --purple: #4a3b8c;
+  --purp-lt:#eeebf8;
+  --coral:  #c04a2a;
+  --coral-lt:#fdeee9;
+  --gray:   #f7f5f1;
+  --border: #ddd8cc;
+  --white:  #ffffff;
+  --text:   #1e1e1e;
+  --muted:  #555;
+  --font-serif: 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+  --font-ui: system-ui,-apple-system,sans-serif;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--gray);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 16px;
+}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  padding: 0 1.5rem;
+  display: flex; align-items: center; gap: 0;
+  overflow-x: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.nav-brand {
+  color: #fff; font-family: var(--font-ui);
+  font-size: .75rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  white-space: nowrap; padding: 1rem 1.5rem 1rem 0;
+  border-right: 1px solid rgba(255,255,255,.15);
+  margin-right: .5rem;
+}
+nav a {
+  color: rgba(255,255,255,.75);
+  font-family: var(--font-ui); font-size: .75rem;
+  font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; text-decoration: none;
+  padding: 1rem .85rem; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+nav a:hover { color: #fff; border-bottom-color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   PAGE SHELL
+══════════════════════════════════════════ */
+.hero {
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+}
+.hero-eyebrow {
+  font-family: var(--font-ui); font-size: .75rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .75rem;
+}
+.hero h1 {
+  font-family: var(--font-serif); font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: normal; line-height: 1.2; margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1rem; color: rgba(255,255,255,.7);
+  max-width: 560px; margin: 0 auto;
+}
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.25rem; }
+
+section { padding: 3.5rem 0; }
+section + section { border-top: 1px solid var(--border); }
+
+.section-label {
+  font-family: var(--font-ui); font-size: .68rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--white); background: var(--navy);
+  display: inline-block; padding: .3rem .85rem;
+  border-radius: 3px; margin-bottom: 1.25rem;
+}
+.section-title {
+  font-family: var(--font-serif); font-size: 1.5rem; font-weight: normal;
+  color: var(--navy); margin-bottom: .5rem;
+}
+.section-sub {
+  font-size: .93rem; color: var(--muted); margin-bottom: 1.75rem;
+}
+
+/* ══════════════════════════════════════════
+   INTRO CARDS
+══════════════════════════════════════════ */
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+  gap: .85rem; margin-bottom: 1.5rem;
+}
+.intro-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.1rem 1rem;
+  display: flex; flex-direction: column; gap: .4rem;
+}
+.intro-card .ic-icon { font-size: 1.4rem; }
+.intro-card .ic-title {
+  font-family: var(--font-ui); font-size: .82rem; font-weight: 700;
+  color: var(--navy);
+}
+.intro-card .ic-body { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+
+.callout {
+  background: var(--white); border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.1rem 1.25rem; margin-bottom: 1rem;
+}
+.callout p { font-size: .9rem; color: var(--muted); }
+.callout strong { color: var(--text); }
+
+/* ══════════════════════════════════════════
+   WRITING MODEL – TABS & LEGEND
+══════════════════════════════════════════ */
+.model-tabs {
+  display: flex; gap: 0;
+  border: 1px solid var(--border); border-radius: 5px;
+  overflow: hidden; width: fit-content;
+  margin-bottom: 1.25rem;
+}
+.tab-btn {
+  font-family: var(--font-ui); font-size: .78rem; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  padding: .55rem 1.15rem; cursor: pointer;
+  border: none; background: var(--white); color: var(--muted);
+  transition: background .15s, color .15s;
+}
+.tab-btn:not(:last-child) { border-right: 1px solid var(--border); }
+.tab-btn.active { background: var(--navy); color: #fff; }
+
+.legend {
+  display: flex; flex-wrap: wrap; gap: .5rem 1rem;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .65rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.leg { display: flex; align-items: center; gap: .4rem;
+  font-family: var(--font-ui); font-size: .75rem; color: var(--muted); }
+.leg-dot { width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
+
+/* ══════════════════════════════════════════
+   PARAGRAPH BOX
+══════════════════════════════════════════ */
+.para-box {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem 2.25rem;
+  margin-bottom: .5rem; line-height: 1.95;
+}
+.para-box-title {
+  font-family: var(--font-serif); font-size: 1rem; font-weight: bold;
+  text-align: center; margin-bottom: 1.25rem; color: var(--navy);
+}
+.model-badge {
+  display: inline-block; font-family: var(--font-ui);
+  font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; padding: .25rem .75rem;
+  border-radius: 3px; margin-bottom: .9rem;
+}
+.badge-causes  { background: var(--navy);  color: #fff; }
+.badge-effects { background: var(--teal);  color: #fff; }
+
+/* ── Sentence spans ── */
+.s {
+  cursor: pointer; border-radius: 2px;
+  padding: 0 2px; border-bottom: 2px solid transparent;
+  transition: filter .12s;
+}
+.s:hover { filter: brightness(.9); }
+
+.s-topic   { background: rgba(27,45,79,.12);  border-bottom-color: var(--navy);   }
+.s-p1      { background: rgba(14,107,94,.10); border-bottom-color: var(--teal);   }
+.s-p2      { background: rgba(74,59,140,.10); border-bottom-color: var(--purple); }
+.s-p3      { background: rgba(200,146,42,.10);border-bottom-color: #b07d18;       }
+.s-conclude{ background: rgba(192,74,42,.10); border-bottom-color: var(--coral);  }
+
+.s-topic.hi    { background: rgba(27,45,79,.22);  }
+.s-p1.hi       { background: rgba(14,107,94,.22); }
+.s-p2.hi       { background: rgba(74,59,140,.22); }
+.s-p3.hi       { background: rgba(200,146,42,.22);}
+.s-conclude.hi { background: rgba(192,74,42,.22); }
+
+/* ── Annotation ── */
+.ann {
+  display: none; margin-top: .75rem;
+  border-left: 4px solid var(--navy);
+  background: var(--white); border-radius: 0 var(--radius) var(--radius) 0;
+  padding: .9rem 1.15rem;
+  font-family: var(--font-ui); font-size: .85rem; line-height: 1.6;
+}
+.ann.open { display: block; }
+.ann-tag {
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: .3rem;
+}
+.ann strong { display: block; margin-bottom: .3rem; }
+.ann p { color: var(--muted); margin-top: .3rem; }
+
+/* ══════════════════════════════════════════
+   COMPARE VIEW
+══════════════════════════════════════════ */
+.compare-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 580px) { .compare-grid { grid-template-columns: 1fr; } }
+
+.cmp-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.15rem 1.25rem;
+  font-family: var(--font-ui); font-size: .83rem;
+}
+.cmp-card h3 {
+  font-size: .7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .1em; padding-bottom: .4rem; margin-bottom: .75rem;
+}
+.cmp-card.causes h3  { color: var(--navy);   border-bottom: 2px solid var(--navy);   }
+.cmp-card.effects h3 { color: var(--teal);   border-bottom: 2px solid var(--teal);   }
+.cmp-card p { margin-bottom: .45rem; color: var(--muted); }
+.cmp-card strong { color: var(--text); }
+.ex-box {
+  background: var(--gray); border-radius: 4px;
+  padding: .55rem .75rem; font-style: italic;
+  font-family: var(--font-serif); font-size: .83rem;
+  color: var(--text); margin-top: .5rem;
+}
+.pill {
+  display: inline-block; font-family: var(--font-ui);
+  font-size: .68rem; font-weight: 700;
+  padding: 2px 7px; border-radius: 3px; margin: 2px;
+}
+.pc { background: var(--navy);   color: #fff; }
+.pe { background: var(--teal);   color: #fff; }
+
+/* ── Outline box ── */
+.outline-box {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.4rem 1.75rem;
+  font-family: var(--font-ui); font-size: .85rem; margin-bottom: 1rem;
+}
+.outline-box h4 {
+  font-family: var(--font-serif); font-size: 1rem; font-weight: bold;
+  color: var(--navy); margin-bottom: .7rem;
+}
+.ol-ts { color: var(--muted); font-size: .82rem; margin-bottom: .9rem; }
+.ol-main { font-weight: 700; color: var(--teal); margin-bottom: .25rem; }
+.ol-sub  {
+  margin-left: 1.4rem; color: var(--muted);
+  font-size: .8rem; margin-bottom: .15rem;
+}
+.ol-sub::before { content: "▸ "; color: var(--border); }
+.ol-row { margin-bottom: .75rem; }
+.ol-conclude {
+  margin-top: .9rem; padding-top: .7rem;
+  border-top: 1px solid var(--border);
+  font-style: italic; color: var(--coral); font-size: .82rem;
+}
+
+/* ══════════════════════════════════════════
+   VOCABULARY
+══════════════════════════════════════════ */
+.prefix-intro {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: .75rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 520px) { .prefix-intro { grid-template-columns: 1fr; } }
+.pex {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .75rem 1rem;
+  font-size: .85rem; text-align: center;
+}
+.pex strong { color: var(--navy); }
+
+.prefix-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  font-size: .85rem; margin-bottom: 1.5rem;
+}
+.prefix-table th {
+  background: var(--navy); color: #fff;
+  font-family: var(--font-ui); font-size: .7rem;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: .65rem .9rem; text-align: left;
+}
+.prefix-table td { padding: .6rem .9rem; border-bottom: 1px solid var(--border); }
+.prefix-table tr:last-child td { border-bottom: none; }
+.prefix-table tr { cursor: pointer; transition: background .12s; }
+.prefix-table tr:hover td { background: var(--gray); }
+.prefix-table tr.open td { background: var(--teal-lt); }
+.ctx-row td {
+  background: var(--teal-lt) !important;
+  font-style: italic; font-size: .8rem; color: var(--muted);
+  padding: .4rem .9rem .7rem 2.5rem; cursor: default;
+}
+.ctx-row td mark { background: none; color: var(--teal); font-weight: 700; font-style: normal; }
+
+/* ── Prefix practices ── */
+.prac-box {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.prac-box h4 {
+  font-family: var(--font-ui); font-size: .72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--navy); margin-bottom: 1rem;
+}
+.prac-row {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: .4rem .6rem; margin-bottom: .8rem; font-size: .87rem;
+}
+.prac-row label { min-width: 130px; color: var(--muted); }
+.prac-row input[type=text] {
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: .3rem .6rem; font-family: var(--font-serif); font-size: .85rem;
+  width: 140px; outline: none;
+}
+.prac-row input:focus { border-color: var(--teal); }
+.prac-row .correct { border-color: var(--teal); background: var(--teal-lt); }
+.prac-row .wrong   { border-color: var(--coral); background: var(--coral-lt); }
+
+.drag-area {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem;
+}
+.drag-tile {
+  background: var(--navy); color: #fff;
+  font-family: var(--font-ui); font-size: .8rem; font-weight: 700;
+  padding: .35rem .85rem; border-radius: 4px;
+  cursor: pointer; user-select: none;
+  transition: opacity .15s, transform .1s;
+}
+.drag-tile.used { opacity: .35; }
+.drop-row {
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: .6rem; font-size: .85rem;
+}
+.drop-box {
+  min-width: 100px; border: 1.5px dashed var(--border);
+  border-radius: 4px; padding: .3rem .6rem;
+  font-family: var(--font-ui); font-size: .8rem; font-weight: 700;
+  color: var(--muted); background: var(--gray);
+  text-align: center; cursor: pointer; transition: border-color .12s;
+}
+.drop-box:hover { border-color: var(--navy); }
+.drop-box.correct { border-color: var(--teal); background: var(--teal-lt); color: var(--teal); }
+.drop-box.wrong   { border-color: var(--coral); background: var(--coral-lt); color: var(--coral); }
+
+.ctx-select { margin-bottom: .75rem; font-size: .87rem; }
+.ctx-select label { display: block; margin-bottom: .35rem; }
+.ctx-select select {
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: .3rem .5rem; font-family: var(--font-serif); font-size: .85rem;
+}
+.ctx-select select.correct { border-color: var(--teal); background: var(--teal-lt); }
+.ctx-select select.wrong   { border-color: var(--coral); background: var(--coral-lt); }
+
+.btn {
+  font-family: var(--font-ui); font-size: .78rem; font-weight: 700;
+  padding: .45rem 1.1rem; border-radius: 4px; cursor: pointer;
+  border: 1.5px solid var(--navy); background: var(--navy); color: #fff;
+  transition: opacity .12s;
+}
+.btn:hover { opacity: .85; }
+.btn-sm {
+  font-family: var(--font-ui); font-size: .72rem; font-weight: 700;
+  padding: .25rem .65rem; border-radius: 3px; cursor: pointer;
+  border: 1px solid var(--teal); background: none; color: var(--teal);
+}
+.btn-sm:hover { background: var(--teal-lt); }
+
+/* ══════════════════════════════════════════
+   ORGANIZATION
+══════════════════════════════════════════ */
+.org-steps {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 520px) { .org-steps { grid-template-columns: 1fr; } }
+.org-step {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem;
+}
+.org-step .num {
+  font-family: var(--font-ui); font-size: 1.5rem; font-weight: 700;
+  color: var(--gold); line-height: 1; margin-bottom: .4rem;
+}
+.org-step .step-title {
+  font-family: var(--font-ui); font-size: .82rem; font-weight: 700;
+  color: var(--navy); margin-bottom: .3rem;
+}
+.org-step .step-note { font-size: .78rem; color: var(--muted); }
+
+/* ══════════════════════════════════════════
+   TOPIC SENTENCES
+══════════════════════════════════════════ */
+.ts-compare {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 520px) { .ts-compare { grid-template-columns: 1fr; } }
+.ts-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.1rem 1.25rem;
+  font-family: var(--font-ui);
+}
+.ts-card .ts-type {
+  font-size: .68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .1em; margin-bottom: .4rem;
+}
+.ts-card.causes .ts-type  { color: var(--navy); }
+.ts-card.effects .ts-type { color: var(--teal); }
+.ts-card p { font-size: .82rem; color: var(--muted); margin-bottom: .4rem; }
+.ts-card .ts-ex {
+  background: var(--gray); border-radius: 4px;
+  padding: .55rem .75rem; font-style: italic;
+  font-family: var(--font-serif); font-size: .83rem; color: var(--text);
+}
+
+.ts-practice { margin-bottom: 1rem; }
+.ts-pq {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.ts-pq h5 {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: .95rem; text-align: center; margin-bottom: 1rem;
+  color: var(--navy);
+}
+.ts-pq p { font-size: .87rem; color: var(--muted); margin-bottom: 1rem; }
+.ts-choices { display: flex; flex-direction: column; gap: .5rem; }
+.ts-choice {
+  display: flex; align-items: flex-start; gap: .6rem;
+  font-size: .85rem; cursor: pointer; padding: .5rem .75rem;
+  border: 1px solid var(--border); border-radius: 4px;
+  background: var(--white); transition: border-color .12s;
+}
+.ts-choice:hover { border-color: var(--navy); }
+.ts-choice.correct { border-color: var(--teal); background: var(--teal-lt); }
+.ts-choice.wrong   { border-color: var(--coral); background: var(--coral-lt); }
+.ts-choice .choice-label {
+  font-family: var(--font-ui); font-size: .75rem; font-weight: 700;
+  width: 18px; flex-shrink: 0; color: var(--muted); padding-top: .1rem;
+}
+
+/* ══════════════════════════════════════════
+   TRANSITION SIGNALS
+══════════════════════════════════════════ */
+.sig-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 520px) { .sig-grid { grid-template-columns: 1fr; } }
+.sig-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem 1.25rem;
+}
+.sig-card h4 {
+  font-family: var(--font-ui); font-size: .7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  margin-bottom: .6rem;
+}
+.sig-card.cause h4 { color: var(--navy); border-bottom: 2px solid var(--navy); padding-bottom: .3rem; }
+.sig-card.effect h4 { color: var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: .3rem; }
+.sig-pills { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+
+/* ══════════════════════════════════════════
+   CONCLUDING STRATEGIES
+══════════════════════════════════════════ */
+.strat-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 520px) { .strat-grid { grid-template-columns: 1fr; } }
+.strat-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.1rem 1.25rem;
+}
+.strat-num {
+  font-family: var(--font-ui); font-size: .65rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .3rem;
+}
+.strat-card h4 {
+  font-family: var(--font-ui); font-size: .82rem; font-weight: 700;
+  color: var(--navy); margin-bottom: .5rem;
+}
+.strat-card p { font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }
+.strat-ex {
+  background: var(--gray); border-radius: 4px;
+  padding: .5rem .75rem; font-style: italic;
+  font-family: var(--font-serif); font-size: .8rem; color: var(--text);
+}
+
+/* ══════════════════════════════════════════
+   PRACTICE QUIZ
+══════════════════════════════════════════ */
+.quiz-item {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.quiz-item p { font-size: .9rem; margin-bottom: .9rem; }
+.quiz-opts { display: flex; flex-direction: column; gap: .45rem; }
+.qopt {
+  display: flex; align-items: flex-start; gap: .6rem;
+  font-size: .85rem; cursor: pointer; padding: .5rem .75rem;
+  border: 1px solid var(--border); border-radius: 4px;
+  background: var(--white); transition: border-color .12s;
+}
+.qopt:hover { border-color: var(--navy); }
+.qopt.correct { border-color: var(--teal); background: var(--teal-lt); }
+.qopt.wrong   { border-color: var(--coral); background: var(--coral-lt); }
+.qopt .ql {
+  font-family: var(--font-ui); font-size: .75rem; font-weight: 700;
+  color: var(--muted); width: 18px; flex-shrink: 0; padding-top: .1rem;
+}
+.qfb {
+  display: none; margin-top: .6rem; font-size: .82rem;
+  font-family: var(--font-ui); font-style: italic; color: var(--muted);
+}
+.qfb.open { display: block; }
+
+/* ══════════════════════════════════════════
+   QUESTIONS BOX (model questions)
+══════════════════════════════════════════ */
+.q-box {
+  background: var(--white); border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 1.1rem 1.5rem; margin-top: .25rem;
+  font-size: .88rem;
+}
+.q-box h4 {
+  font-family: var(--font-ui); font-size: .68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--navy); margin-bottom: .75rem;
+}
+.q-box ol { padding-left: 1.15rem; }
+.q-box li { margin-bottom: .55rem; }
+.hint-text {
+  display: none; margin-top: .3rem;
+  font-style: italic; color: var(--muted); font-size: .8rem;
+  background: var(--teal-lt); padding: .35rem .6rem; border-radius: 3px;
+}
+.hint-text.open { display: block; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer {
+  text-align: center; padding: 2rem 1rem;
+  font-family: var(--font-ui); font-size: .75rem; color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .para-box { padding: 1.25rem 1rem; }
+  .org-steps, .strat-grid, .sig-grid { grid-template-columns: 1fr; }
+}
+
+/* accordion / disclosure */
+.disclosure summary {
+  cursor: pointer; font-family: var(--font-ui);
+  font-size: .85rem; font-weight: 700; color: var(--navy);
+  padding: .75rem 0; border-top: 1px solid var(--border);
+  list-style: none; display: flex; justify-content: space-between;
+  align-items: center;
+}
+.disclosure summary::after { content: "▼"; font-size: .65rem; }
+.disclosure[open] summary::after { content: "▲"; }
+.disclosure .disc-body {
+  padding: .75rem 0 1rem; color: var(--muted); font-size: .88rem;
+}
+.disclosure .disc-body ul { padding-left: 1.25rem; }
+.disclosure .disc-body li { margin-bottom: .35rem; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav>
+  <div class="nav-brand">Chapter 7 · Academic Writing</div>
+  <a href="#intro">Introduction</a>
+  <a href="#model">Writing Model</a>
+  <a href="#vocab">Vocabulary</a>
+  <a href="#org">Organization</a>
+  <a href="#topic">Topic Sentences</a>
+  <a href="#supporting">Supporting</a>
+  <a href="#concluding">Concluding</a>
+  <a href="#quiz">Practice Quiz</a>
+</nav>
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <div class="hero-eyebrow">Chapter 7</div>
+  <h1>Cause / Effect Paragraphs</h1>
+  <p>An interactive guide to analyzing, organizing, and writing cause/effect paragraphs</p>
+</div>
+
+<!-- ════════════════════════════════════════
+     INTRODUCTION
+════════════════════════════════════════ -->
+<section id="intro">
+  <div class="wrap">
+    <div class="section-label">Introduction</div>
+    <h2 class="section-title">What you will learn in this chapter</h2>
+    <p class="section-sub">Analyzing causes and effects is an important part of academic thinking and writing. A professor may ask you to examine the <em>causes of a war</em>, the <em>factors that led to a company's success</em>, or the <em>effects a new technology has had on daily life</em>.</p>
+
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="ic-icon">🔍</div>
+        <div class="ic-title">Identify Causes &amp; Effects</div>
+        <div class="ic-body">Recognize why something happened and what resulted from it.</div>
+      </div>
+      <div class="intro-card">
+        <div class="ic-icon">📐</div>
+        <div class="ic-title">Organize Paragraphs</div>
+        <div class="ic-body">Structure cause/effect paragraphs with clear logic.</div>
+      </div>
+      <div class="intro-card">
+        <div class="ic-icon">✍️</div>
+        <div class="ic-title">Write Supporting Sentences</div>
+        <div class="ic-body">Explain multiple causes or multiple effects with details.</div>
+      </div>
+      <div class="intro-card">
+        <div class="ic-icon">🔗</div>
+        <div class="ic-title">Use Transition Signals</div>
+        <div class="ic-body">Connect ideas using <em>because, therefore, as a result</em>, and more.</div>
+      </div>
+      <div class="intro-card">
+        <div class="ic-icon">📝</div>
+        <div class="ic-title">Write, Revise &amp; Edit</div>
+        <div class="ic-body">Produce a polished cause or effect paragraph about a social issue.</div>
+      </div>
+    </div>
+
+    <details class="disclosure">
+      <summary>What is a Cause / Effect Paragraph?</summary>
+      <div class="disc-body">
+        <p>A <strong>cause/effect paragraph</strong> focuses on one of two questions:</p>
+        <ul>
+          <li><strong>Why did something happen?</strong> → focus on <em>causes</em></li>
+          <li><strong>What happened as a result?</strong> → focus on <em>effects</em></li>
+        </ul>
+        <p style="margin-top:.75rem">A single paragraph will typically focus on either causes <em>or</em> effects — not both — to maintain clarity and unity.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     WRITING MODEL
+════════════════════════════════════════ -->
+<section id="model">
+  <div class="wrap">
+    <div class="section-label">Writing Model</div>
+    <h2 class="section-title">Click any highlighted sentence to learn its function</h2>
+
+    <!-- TABS -->
+    <div class="model-tabs" role="tablist">
+      <button class="tab-btn active" id="tab-causes"  onclick="showTab('causes')" role="tab">📌 Causes Model</button>
+      <button class="tab-btn"        id="tab-effects" onclick="showTab('effects')" role="tab">📋 Effects Model</button>
+      <button class="tab-btn"        id="tab-compare" onclick="showTab('compare')" role="tab">⚖ Compare</button>
+    </div>
+
+    <!-- LEGEND (hidden in compare) -->
+    <div class="legend" id="legend">
+      <div class="leg"><span class="leg-dot" style="background:rgba(27,45,79,.25)"></span>Topic sentence</div>
+      <div class="leg" id="leg-p1"><span class="leg-dot" style="background:rgba(14,107,94,.2)"></span><span id="leg-p1-txt">Main cause 1</span></div>
+      <div class="leg" id="leg-p2"><span class="leg-dot" style="background:rgba(74,59,140,.2)"></span><span id="leg-p2-txt">Main cause 2</span></div>
+      <div class="leg" id="leg-p3"><span class="leg-dot" style="background:rgba(200,146,42,.2)"></span><span id="leg-p3-txt">Main cause 3</span></div>
+      <div class="leg"><span class="leg-dot" style="background:rgba(192,74,42,.2)"></span>Concluding sentence</div>
+    </div>
+
+    <!-- ══ CAUSES MODEL ══ -->
+    <div id="pane-causes">
+      <div class="model-badge badge-causes">Model Paragraph · Causes</div>
+      <div class="para-box">
+        <div class="para-box-title">What Paved the Way for Vélib's Success?</div>
+        <p>
+          <span class="s s-topic" data-ann="c-topic" onclick="ann('c-topic',this)"><span style="font-size:.75rem;color:var(--muted);margin-right:.2rem">1</span>Vélib' has become the world's most successful bike sharing program since it was introduced in Paris in 2007. <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem">2</span>There are three important causes for the success of Vélib'.</span>
+
+          <span class="s s-p1" data-ann="c-p1" onclick="ann('c-p1',this)"> <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem">3</span>First, Paris leaders planned carefully to avoid missteps.</span>
+          <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem"> 4</span>They analyzed where local residents and tourists were most likely to use bicycles.
+          <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem"> 5</span>Vélib' planners then selected convenient locations for bike stations near bus stops and subway entrances.
+          <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem"> 6</span>They also decided to have a distance of just 300 yards from one station to the next.
+          <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem"> 7</span>The short distance allows cyclists to pick up and return their bikes easily.
+
+          <span class="s s-p2" data-ann="c-p2" onclick="ann('c-p2',this)"> <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem">8</span>Second, the Paris government made Vélib' bikes affordable for riders with the cooperation of a large advertising company.</span>
+          <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem"> 9</span>Because the company agreed to pay for the Vélib' bike stations and 20,000 bicycles in exchange for advertising space, a one-day pass costs just $2.15.
+          <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem"> 10</span>With this prepaid ticket, cyclists can have an unlimited number of 30-minute rides.
+
+          <span class="s s-p3" data-ann="c-p3" onclick="ann('c-p3',this)"> <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem">11</span>Finally, Vélib' has been successful because of effective publicity.</span>
+          <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem"> 12</span>The Paris leaders created an image of bicycles as a vehicle for the future rather than an outdated mode of transportation.
+          <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem"> 13</span>In a fashion capital, they convinced people that bikes are fashionable.
+
+          <span class="s s-conclude" data-ann="c-con" onclick="ann('c-con',this)"> <span style="font-size:.75rem;color:var(--muted);margin-right:.2rem">14</span>All in all, Vélib' has succeeded as a result of thorough planning, creative financing, and powerful marketing.</span>
+        </p>
+      </div>
+
+      <div class="ann" id="ann-c-topic" style="border-left-color:var(--navy)">
+        <div class="ann-tag" style="color:var(--navy)">📌 Topic sentence</div>
+        <strong>States the topic (Vélib') and controlling idea (three important causes).</strong>
+        <p>The signal word <em>causes</em> tells readers this paragraph will explain <em>why</em> something happened. Specifying <em>three</em> previews the paragraph's structure for the reader.</p>
+      </div>
+      <div class="ann" id="ann-c-p1" style="border-left-color:var(--teal)">
+        <div class="ann-tag" style="color:var(--teal)">📌 Main Cause 1 — Careful planning</div>
+        <strong>"First" introduces the first cause with a clear transition signal.</strong>
+        <p>Three supporting details explain exactly how leaders planned: they studied usage patterns, selected convenient station locations, and set a 300-yard distance between stations.</p>
+      </div>
+      <div class="ann" id="ann-c-p2" style="border-left-color:var(--purple)">
+        <div class="ann-tag" style="color:var(--purple)">📌 Main Cause 2 — Affordability</div>
+        <strong>"Second" signals the next cause: creative financing through a public-private partnership.</strong>
+        <p>Notice the subordinating conjunction <em>Because</em> in sentence 9 — it introduces the explanation for the low price inside a single complex sentence.</p>
+      </div>
+      <div class="ann" id="ann-c-p3" style="border-left-color:#b07d18">
+        <div class="ann-tag" style="color:#8a620a">📌 Main Cause 3 — Effective publicity</div>
+        <strong>"Finally" signals the last cause. "Because of" is a prepositional phrase showing cause.</strong>
+        <p>Two supporting details explain the marketing: repositioning bikes as modern, and leveraging Paris's identity as a fashion capital.</p>
+      </div>
+      <div class="ann" id="ann-c-con" style="border-left-color:var(--coral)">
+        <div class="ann-tag" style="color:var(--coral)">📌 Concluding sentence — Strategy 2: Summarize</div>
+        <strong>"All in all" signals the end. This sentence summarizes all three causes in parallel form.</strong>
+        <p><em>Thorough planning / creative financing / powerful marketing</em> — each phrase echoes one of the three main causes, giving the paragraph a satisfying, symmetrical close.</p>
+      </div>
+
+      <div class="q-box">
+        <h4>Questions about the model</h4>
+        <ol>
+          <li>Does the paragraph focus on causes or effects?
+            <button class="btn-sm" onclick="hint('ch1')">Hint</button>
+            <div class="hint-text" id="ch1">The topic sentence uses the word <em>causes</em> and asks why Vélib' succeeded → <strong>causes</strong> paragraph.</div>
+          </li>
+          <li>Underline the three main causes.
+            <button class="btn-sm" onclick="hint('ch2')">Hint</button>
+            <div class="hint-text" id="ch2">1) Careful planning. 2) Making bikes affordable through a corporate partnership. 3) Effective publicity / marketing.</div>
+          </li>
+          <li>In Sentence 9, does <em>because</em> introduce a cause or an effect?
+            <button class="btn-sm" onclick="hint('ch3')">Hint</button>
+            <div class="hint-text" id="ch3"><em>Because</em> introduces a <strong>cause</strong>: the company's agreement to pay is the reason the price is so low.</div>
+          </li>
+        </ol>
+      </div>
+    </div><!-- /pane-causes -->
+
+    <!-- ══ EFFECTS MODEL ══ -->
+    <div id="pane-effects" style="display:none">
+      <div class="model-badge badge-effects">Model Paragraph · Effects</div>
+      <div class="para-box">
+        <div class="para-box-title">The Effects of Bike Sharing in Paris</div>
+        <p>
+          <span class="s s-topic" data-ann="e-topic" onclick="ann('e-topic',this)">Vélib', the world's most successful bike sharing system, has had three beneficial effects on cyclists since it was first introduced in Paris in 2007.</span>
+
+          <span class="s s-p1" data-ann="e-p1" onclick="ann('e-p1',this)"> The most obvious benefit has been the increase in activity among local people of all ages.</span>
+          Riding a bike is an excellent form of exercise. It leads to better overall health and an improved sense of well-being.
+
+          <span class="s s-p2" data-ann="e-p2" onclick="ann('e-p2',this)"> Users of Vélib' also report another positive effect of the bike sharing system.</span>
+          They say they experience more day-to-day enjoyment. Cyclists have a chance to spend more time outdoors. While biking to work, they can see Parisian architecture, art, parks, and street life. These are things that commuters rarely have time to notice when traveling by bus, subway, or car.
+
+          <span class="s s-p3" data-ann="e-p3" onclick="ann('e-p3',this)"> Finally, bike riders in Paris praise Vélib' for its socializing effects.</span>
+          They say that Vélib' has created a bond between cyclists. Experienced users often help new ones learn the Vélib' system. They also greet one another and chat. Because the cyclists are not crowded into a bus or train with a lot of angry commuters, they feel more like socializing.
+
+          <span class="s s-conclude" data-ann="e-con" onclick="ann('e-con',this)"> In conclusion, Parisians hope that Vélib' will result in fewer cars and less pollution in the future, but for now they are enjoying the positive effects that the bike sharing program has already produced.</span>
+        </p>
+      </div>
+
+      <div class="ann" id="ann-e-topic" style="border-left-color:var(--navy)">
+        <div class="ann-tag" style="color:var(--navy)">📋 Topic sentence</div>
+        <strong>States the topic (Vélib') and controlling idea (three beneficial effects).</strong>
+        <p>The signal word <em>effects</em> tells readers the paragraph explains <em>what happened as a result</em>. Like the Causes model, it specifies <em>three</em> to preview the structure.</p>
+      </div>
+      <div class="ann" id="ann-e-p1" style="border-left-color:var(--teal)">
+        <div class="ann-tag" style="color:var(--teal)">📋 Main Effect 1 — Physical activity</div>
+        <strong>Introduces the first effect as "the most obvious benefit" — signaling most-to-least-obvious order.</strong>
+        <p>Two supporting sentences explain the benefit chain: cycling → exercise → better health → improved well-being. This makes the effect concrete and logical.</p>
+      </div>
+      <div class="ann" id="ann-e-p2" style="border-left-color:var(--purple)">
+        <div class="ann-tag" style="color:var(--purple)">📋 Main Effect 2 — Day-to-day enjoyment</div>
+        <strong>"Also report another positive effect" introduces the second, less obvious effect.</strong>
+        <p>The supporting details become specific and sensory: outdoor time, Parisian architecture, art, parks — things bus and subway commuters miss entirely. The contrast strengthens the effect.</p>
+      </div>
+      <div class="ann" id="ann-e-p3" style="border-left-color:#b07d18">
+        <div class="ann-tag" style="color:#8a620a">📋 Main Effect 3 — Social connection</div>
+        <strong>"Finally" signals the last and least obvious effect: a bond between cyclists.</strong>
+        <p>Three supporting details show how it works: experienced riders help newcomers, cyclists greet and chat, and the open cycling environment (vs. a crowded train) naturally encourages socializing. Notice <em>Because</em> is used here too — within a supporting sentence showing cause.</p>
+      </div>
+      <div class="ann" id="ann-e-con" style="border-left-color:var(--coral)">
+        <div class="ann-tag" style="color:var(--coral)">📋 Concluding sentence — Strategy 3: Prediction</div>
+        <strong>"In conclusion" signals the end. This uses Strategy 3: look to the future / make a prediction.</strong>
+        <p>It acknowledges a future hope (fewer cars, less pollution) while affirming present positive effects — an optimistic, forward-looking close very different from the Causes model's summary strategy.</p>
+      </div>
+
+      <div class="q-box">
+        <h4>Questions about the model</h4>
+        <ol>
+          <li>Does this paragraph focus on causes or effects?
+            <button class="btn-sm" onclick="hint('eh1')">Hint</button>
+            <div class="hint-text" id="eh1">The topic sentence uses the word <em>effects</em> → <strong>effects</strong> paragraph. It answers "what happened as a result?"</div>
+          </li>
+          <li>What are the three main effects? Underline them.
+            <button class="btn-sm" onclick="hint('eh2')">Hint</button>
+            <div class="hint-text" id="eh2">1) Increased physical activity. 2) Greater day-to-day enjoyment (time outdoors, seeing the city). 3) Socializing — a bond between cyclists.</div>
+          </li>
+          <li>How is this paragraph organized?
+            <button class="btn-sm" onclick="hint('eh3')">Hint</button>
+            <div class="hint-text" id="eh3">The writer starts with "the most obvious benefit" and moves toward less obvious effects. This is <strong>most-obvious-to-least-obvious</strong> order.</div>
+          </li>
+          <li>What concluding strategy does the writer use?
+            <button class="btn-sm" onclick="hint('eh4')">Hint</button>
+            <div class="hint-text" id="eh4">Strategy 3 — <strong>look to the future / make a prediction</strong>: "Parisians hope that Vélib' will result in fewer cars and less pollution in the future."</div>
+          </li>
+        </ol>
+      </div>
+    </div><!-- /pane-effects -->
+
+    <!-- ══ COMPARE VIEW ══ -->
+    <div id="pane-compare" style="display:none">
+      <div class="compare-grid">
+        <div class="cmp-card causes">
+          <h3>Causes paragraph</h3>
+          <p><strong>Focus question:</strong> <em>Why did this happen?</em></p>
+          <p><strong>Signal words:</strong></p>
+          <div><span class="pill pc">causes</span><span class="pill pc">reasons</span><span class="pill pc">factors</span></div>
+          <div class="ex-box">"There are three important <u>causes</u> for the success of Vélib'."</div>
+          <p style="margin-top:.75rem"><strong>Order:</strong> Time order (planning → financing → publicity)</p>
+          <p><strong>Concluding strategy:</strong> Summarize the main points</p>
+        </div>
+        <div class="cmp-card effects">
+          <h3>Effects paragraph</h3>
+          <p><strong>Focus question:</strong> <em>What happened as a result?</em></p>
+          <p><strong>Signal words:</strong></p>
+          <div><span class="pill pe">effects</span><span class="pill pe">results</span><span class="pill pe">impact</span></div>
+          <div class="ex-box">"Vélib' has had three beneficial <u>effects</u> on cyclists since it was first introduced in Paris in 2007."</div>
+          <p style="margin-top:.75rem"><strong>Order:</strong> Most obvious → least obvious</p>
+          <p><strong>Concluding strategy:</strong> Look to the future / prediction</p>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.15rem 1.4rem;margin-bottom:1.25rem">
+        <p style="font-family:var(--font-ui);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin-bottom:.75rem">Transition signals</p>
+        <div class="sig-grid">
+          <div class="sig-card cause">
+            <h4>To show causes</h4>
+            <div class="sig-pills">
+              <span class="pill pc">because</span><span class="pill pc">since</span><span class="pill pc">as</span><span class="pill pc">for</span><span class="pill pc">because of</span><span class="pill pc">due to</span><span class="pill pc">as a result of</span>
+            </div>
+          </div>
+          <div class="sig-card effect">
+            <h4>To show effects</h4>
+            <div class="sig-pills">
+              <span class="pill pe">therefore,</span><span class="pill pe">thus,</span><span class="pill pe">consequently,</span><span class="pill pe">as a result,</span><span class="pill pe">so</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="outline-box">
+        <h4>Outline: The Effects of Bike Sharing in Paris</h4>
+        <p class="ol-ts"><strong>Topic Sentence:</strong> Vélib', the world's most successful bike sharing system, has had three beneficial effects on cyclists since it was first introduced in Paris in 2007.</p>
+        <div class="ol-row">
+          <div class="ol-main">A. Main Effect: Increase in physical activity among people of all ages.</div>
+          <div class="ol-sub">Riding a bike is excellent exercise</div>
+          <div class="ol-sub">Leads to better health and improved sense of well-being</div>
+        </div>
+        <div class="ol-row">
+          <div class="ol-main">B. Main Effect: Greater day-to-day enjoyment.</div>
+          <div class="ol-sub">More time spent outdoors</div>
+          <div class="ol-sub">Can see Parisian architecture, art, parks, and street life</div>
+          <div class="ol-sub">Things commuters miss on buses, subways, or in cars</div>
+        </div>
+        <div class="ol-row">
+          <div class="ol-main">C. Main Effect: Socializing effects — a bond between cyclists.</div>
+          <div class="ol-sub">Experienced users help newcomers learn the system</div>
+          <div class="ol-sub">Cyclists greet and chat with each other</div>
+          <div class="ol-sub">Open cycling environment encourages socializing</div>
+        </div>
+        <div class="ol-conclude">Concluding Sentence: In conclusion, Parisians hope that Vélib' will result in fewer cars and less pollution in the future, but for now they are enjoying the positive effects the bike sharing program has already produced.</div>
+      </div>
+    </div><!-- /pane-compare -->
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     VOCABULARY
+════════════════════════════════════════ -->
+<section id="vocab">
+  <div class="wrap">
+    <div class="section-label">Vocabulary</div>
+    <h2 class="section-title">Prefixes</h2>
+    <p class="section-sub">A prefix is added to the beginning of a word to change its meaning. Knowing common prefixes helps you figure out unfamiliar words and expand your vocabulary — which will help you become a better writer.</p>
+
+    <div class="prefix-intro">
+      <div class="pex"><strong>bi-</strong> (two) + <em>cycle</em> = <strong>bicycle</strong> (two wheels)</div>
+      <div class="pex"><strong>tri-</strong> (three) + <em>cycle</em> = <strong>tricycle</strong> (three wheels)</div>
+      <div class="pex"><strong>uni-</strong> (one) + <em>cycle</em> = <strong>unicycle</strong> (one wheel)</div>
+    </div>
+
+    <p style="font-family:var(--font-ui);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin-bottom:.75rem">Prefix Reference Chart — click any row to see it used in context</p>
+
+    <table class="prefix-table" id="ptable">
+      <thead><tr><th>Prefix</th><th>Meaning</th><th>Base Word</th><th>New Word</th><th>Definition</th></tr></thead>
+      <tbody id="ptbody"></tbody>
+    </table>
+
+    <!-- Practice 1 -->
+    <div class="prac-box">
+      <h4>Practice 1 — Build &amp; Decode New Words</h4>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:1rem">Combine the prefix with the base word to form a new word. Type your answer, then press Enter.</p>
+      <div id="p1-rows"></div>
+      <button class="btn" style="margin-top:.5rem" onclick="checkP1()">Check answers</button>
+    </div>
+
+    <!-- Practice 2 -->
+    <div class="prac-box">
+      <h4>Practice 2 — Match Prefix to Meaning</h4>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:1rem">Tap a prefix tile, then tap its correct meaning box.</p>
+      <div class="drag-area" id="p2-tiles"></div>
+      <div id="p2-drops"></div>
+      <button class="btn" style="margin-top:.75rem" onclick="resetP2()">Reset</button>
+    </div>
+
+    <!-- Practice 3 -->
+    <div class="prac-box">
+      <h4>Practice 3 — Words in Context</h4>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:1rem">Choose the correct word to complete each sentence.</p>
+      <div id="p3-rows"></div>
+      <button class="btn" style="margin-top:.5rem" onclick="checkP3()">Check answers</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     ORGANIZATION
+════════════════════════════════════════ -->
+<section id="org">
+  <div class="wrap">
+    <div class="section-label">Organization</div>
+    <h2 class="section-title">Structure your cause / effect paragraph for clarity and logic</h2>
+    <p class="section-sub">Like all paragraphs, a cause/effect paragraph has a <strong>topic sentence</strong>, <strong>supporting sentences</strong>, and <strong>one or more concluding sentences</strong>.</p>
+
+    <div class="org-steps">
+      <div class="org-step">
+        <div class="num">01</div>
+        <div class="step-title">Time order</div>
+        <div class="step-note">Present events in the order they occurred. Used in "What Paved the Way for Vélib's Success?"</div>
+      </div>
+      <div class="org-step">
+        <div class="num">02</div>
+        <div class="step-title">Most obvious to least obvious</div>
+        <div class="step-note">Start with the clearest effect. Used in "The Effects of Bike Sharing in Paris."</div>
+      </div>
+      <div class="org-step">
+        <div class="num">03</div>
+        <div class="step-title">Least to most important</div>
+        <div class="step-note">Build to your strongest point for maximum impact.</div>
+      </div>
+    </div>
+
+    <div class="outline-box">
+      <h4>Paragraph Outline: "What Paved the Way for Vélib's Success?"</h4>
+      <p class="ol-ts"><strong>Topic Sentence:</strong> There are three important causes for the success of Vélib'.</p>
+      <div class="ol-row">
+        <div class="ol-main">A. Main Cause: Paris leaders planned carefully to avoid missteps.</div>
+        <div class="ol-sub">Analyzed where Parisians and tourists used bicycles</div>
+        <div class="ol-sub">Selected convenient locations near subways and bus stops</div>
+        <div class="ol-sub">Decided on 300 yards from one station to the next</div>
+      </div>
+      <div class="ol-row">
+        <div class="ol-main">B. Main Cause: The Paris government made Vélib' bikes affordable through a partnership.</div>
+        <div class="ol-sub">Money for bike stations and 20,000 bikes in exchange for ad space</div>
+        <div class="ol-sub">Cost of one-day pass just $2.15</div>
+      </div>
+      <div class="ol-row">
+        <div class="ol-main">C. Main Cause: Vélib' has been successful because of effective publicity.</div>
+        <div class="ol-sub">Created image of bicycles as a vehicle for the future</div>
+        <div class="ol-sub">Convinced people that bikes are fashionable</div>
+      </div>
+      <div class="ol-conclude">Concluding Sentence: All in all, Vélib' has succeeded as a result of thorough planning, creative financing, and powerful marketing.</div>
+    </div>
+
+    <div class="outline-box">
+      <h4>Paragraph Outline: "The Effects of Bike Sharing in Paris"</h4>
+      <p class="ol-ts"><strong>Topic Sentence:</strong> Vélib', the world's most successful bike sharing system, has had three beneficial effects on cyclists since it was first introduced in Paris in 2007.</p>
+      <div class="ol-row">
+        <div class="ol-main">A. Main Effect: Increase in physical activity among people of all ages.</div>
+        <div class="ol-sub">Riding a bike is excellent exercise</div>
+        <div class="ol-sub">Leads to better health and improved well-being</div>
+      </div>
+      <div class="ol-row">
+        <div class="ol-main">B. Main Effect: Greater day-to-day enjoyment.</div>
+        <div class="ol-sub">More time spent outdoors</div>
+        <div class="ol-sub">Can see Parisian architecture, art, parks, and street life</div>
+        <div class="ol-sub">Things commuters miss on buses, subways, or in cars</div>
+      </div>
+      <div class="ol-row">
+        <div class="ol-main">C. Main Effect: Socializing effects — a bond between cyclists.</div>
+        <div class="ol-sub">Experienced users help newcomers learn the system</div>
+        <div class="ol-sub">Cyclists greet and chat with each other</div>
+        <div class="ol-sub">Open cycling environment encourages socializing</div>
+      </div>
+      <div class="ol-conclude">Concluding Sentence: In conclusion, Parisians hope that Vélib' will result in fewer cars and less pollution in the future, but for now they are enjoying the positive effects the bike sharing program has already produced.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     TOPIC SENTENCES
+════════════════════════════════════════ -->
+<section id="topic">
+  <div class="wrap">
+    <div class="section-label">Topic Sentences</div>
+    <h2 class="section-title">The topic sentence announces the focus: causes or effects</h2>
+    <p class="section-sub">The topic sentence states the <strong>topic</strong> and the <strong>controlling idea</strong>. The controlling idea signals whether the focus is on <em>causes (why)</em> or <em>effects (what resulted)</em>.</p>
+
+    <div class="ts-compare">
+      <div class="ts-card causes">
+        <div class="ts-type">Causes Topic Sentence</div>
+        <p>Contains signal words like: <em>cause, reason, factor, because</em></p>
+        <div class="ts-ex">"There are three important <strong>causes</strong> for the success of Vélib'."</div>
+      </div>
+      <div class="ts-card effects">
+        <div class="ts-type">Effects Topic Sentence</div>
+        <p>Contains signal words like: <em>effect, result, impact, consequence</em></p>
+        <div class="ts-ex">"Vélib' has had three beneficial <strong>effects</strong> on cyclists since it was first introduced in Paris in 2007."</div>
+      </div>
+    </div>
+
+    <details class="disclosure">
+      <summary>What makes a good topic sentence?</summary>
+      <div class="disc-body">
+        <ul>
+          <li>Name the <strong>topic</strong> clearly</li>
+          <li>Signal whether the focus is on <em>causes</em> or <em>effects</em></li>
+          <li>Indicate how many main points you will discuss (e.g., "three causes")</li>
+          <li>Not be too narrow (one fact) or too broad (an entire essay)</li>
+        </ul>
+      </div>
+    </details>
+
+    <p style="font-family:var(--font-ui);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin:1.5rem 0 .75rem">Practice 2 — Pick the Best Topic Sentence</p>
+
+    <!-- P2 Q1 -->
+    <div class="ts-pq">
+      <h5>At the Heart of the Exercise Problem</h5>
+      <p>The first cause of the problem is physical ease brought about by modern conveniences. For example, people drive instead of walking, ride elevators instead of stairs, and sit for hours at desks. A second cause is time — many people are too busy to exercise. Finally, an important cause is attitude: some feel too old or out of shape to start. In conclusion, modern conveniences, busy schedules, and mental attitude can all affect how much exercise people get.</p>
+      <div class="ts-choices" id="ts1"></div>
+    </div>
+
+    <!-- P2 Q2 -->
+    <div class="ts-pq">
+      <h5>The Power of McDonald's</h5>
+      <p>To begin with, McDonald's changed diets around the world — fast food became increasingly common. In addition, McDonald's affected restaurant choice; customers began to expect food that was tasty, inexpensive, and served in clean, simple settings. Finally, McDonald's had a big influence on advertising, creating the iconic Golden Arches brand that other corporations have since followed.</p>
+      <div class="ts-choices" id="ts2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SUPPORTING SENTENCES
+════════════════════════════════════════ -->
+<section id="supporting">
+  <div class="wrap">
+    <div class="section-label">Supporting Sentences</div>
+    <h2 class="section-title">Provide details and examples for each main cause or effect</h2>
+    <p class="section-sub">When gathering support, first identify your main causes or effects, then arrange them logically and add <strong>supporting details</strong> — explanations, examples, and facts.</p>
+
+    <div class="org-steps">
+      <div class="org-step"><div class="num" style="font-size:1.1rem">Step 1</div><div class="step-title">State the main point</div><div class="step-note">Write the main cause or effect as a full sentence.</div></div>
+      <div class="org-step"><div class="num" style="font-size:1.1rem">Step 2</div><div class="step-title">Add 2–3 details</div><div class="step-note">Add facts, examples, or explanations.</div></div>
+      <div class="org-step"><div class="num" style="font-size:1.1rem">Step 3</div><div class="step-title">Use transition signals</div><div class="step-note">Link main points with First, Second, Finally, etc.</div></div>
+    </div>
+
+    <div class="sig-grid">
+      <div class="sig-card cause">
+        <h4>Signals to Show Causes</h4>
+        <div class="sig-pills">
+          <span class="pill pc">because</span><span class="pill pc">since</span><span class="pill pc">as</span><span class="pill pc">for</span><span class="pill pc">because of</span><span class="pill pc">due to</span><span class="pill pc">as a result of</span>
+        </div>
+      </div>
+      <div class="sig-card effect">
+        <h4>Signals to Show Effects</h4>
+        <div class="sig-pills">
+          <span class="pill pe">therefore,</span><span class="pill pe">thus,</span><span class="pill pe">consequently,</span><span class="pill pe">as a result,</span><span class="pill pe">so</span>
+        </div>
+      </div>
+    </div>
+
+    <details class="disclosure">
+      <summary>Unity and Coherence in Supporting Sentences</summary>
+      <div class="disc-body">
+        <p><strong>Unity</strong> means every sentence relates to the topic sentence. Remove any sentence that drifts off-topic, even if it's interesting.</p>
+        <p style="margin-top:.5rem"><strong>Coherence</strong> means the paragraph flows logically. Use transition signals and arrange details in a consistent order so readers can follow your reasoning easily.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CONCLUDING SENTENCES
+════════════════════════════════════════ -->
+<section id="concluding">
+  <div class="wrap">
+    <div class="section-label">Concluding Sentences</div>
+    <h2 class="section-title">Four strategies to close your paragraph effectively</h2>
+    <p class="section-sub">A concluding sentence signals the end of your paragraph and leaves the reader with a sense of closure. You may use <strong>one or more</strong> of these four strategies.</p>
+
+    <div class="strat-grid">
+      <div class="strat-card">
+        <div class="strat-num">Strategy 01</div>
+        <h4>Restate the Controlling Idea</h4>
+        <p>Rephrase your topic sentence in new words to remind the reader of the main point.</p>
+        <div class="strat-ex">"In short, several key strategies caused Vélib's success."</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">Strategy 02</div>
+        <h4>Summarize the Main Points</h4>
+        <p>Briefly list the main causes or effects you discussed.</p>
+        <div class="strat-ex">"All in all, Vélib's success is the result of thorough planning, powerful marketing, and a commitment to convenience and affordability."</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">Strategy 03</div>
+        <h4>Look to the Future / Make a Prediction</h4>
+        <p>Suggest what may happen next based on the causes or effects you described.</p>
+        <div class="strat-ex">"In conclusion, Parisians hope that Vélib' will result in fewer cars and less pollution in the future."</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">Strategy 04</div>
+        <h4>Give an Opinion / Recommendation</h4>
+        <p>State your view or suggest action for others to take.</p>
+        <div class="strat-ex">"In my opinion, other large cities should follow the example of the Vélib' system so that their citizens can enjoy the same benefits."</div>
+      </div>
+    </div>
+
+    <details class="disclosure">
+      <summary>Common Concluding Transition Signals</summary>
+      <div class="disc-body">
+        <div class="sig-pills" style="margin-top:.4rem">
+          <span class="pill pc">In conclusion,</span><span class="pill pc">In short,</span><span class="pill pc">All in all,</span><span class="pill pc">To summarize,</span><span class="pill pc">Clearly,</span><span class="pill pc">In my opinion,</span><span class="pill pc">Overall,</span>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PRACTICE QUIZ
+════════════════════════════════════════ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="section-label">Practice Quiz</div>
+    <h2 class="section-title">Test your understanding of cause / effect paragraphs</h2>
+    <div id="quiz-items"></div>
+  </div>
+</section>
+
+<footer>Chapter 7 · Cause / Effect Paragraphs · Interactive Study Guide</footer>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+/* ── Tab switcher ── */
+var currentAnn = null;
+
+function showTab(which) {
+  ['causes','effects','compare'].forEach(function(t){
+    document.getElementById('pane-'+t).style.display = which===t ? 'block' : 'none';
+    document.getElementById('tab-'+t).className = 'tab-btn' + (which===t ? ' active' : '');
+  });
+  document.getElementById('legend').style.display = which==='compare' ? 'none' : 'flex';
+
+  var isEffects = which === 'effects';
+  document.getElementById('leg-p1-txt').textContent = isEffects ? 'Main effect 1' : 'Main cause 1';
+  document.getElementById('leg-p2-txt').textContent = isEffects ? 'Main effect 2' : 'Main cause 2';
+  document.getElementById('leg-p3-txt').textContent = isEffects ? 'Main effect 3' : 'Main cause 3';
+
+  if (currentAnn) {
+    var el = document.getElementById('ann-'+currentAnn);
+    if (el) el.classList.remove('open');
+    var spans = document.querySelectorAll('.s.hi');
+    spans.forEach(function(s){ s.classList.remove('hi'); });
+    currentAnn = null;
+  }
+}
+
+/* ── Annotation toggle ── */
+function ann(key, span) {
+  var annEl = document.getElementById('ann-'+key);
+  if (!annEl) return;
+
+  if (currentAnn === key) {
+    annEl.classList.remove('open');
+    document.querySelectorAll('[data-ann="'+key+'"]').forEach(function(s){ s.classList.remove('hi'); });
+    currentAnn = null;
+    return;
+  }
+  if (currentAnn) {
+    var prev = document.getElementById('ann-'+currentAnn);
+    if (prev) prev.classList.remove('open');
+    document.querySelectorAll('[data-ann="'+currentAnn+'"]').forEach(function(s){ s.classList.remove('hi'); });
+  }
+  annEl.classList.add('open');
+  document.querySelectorAll('[data-ann="'+key+'"]').forEach(function(s){ s.classList.add('hi'); });
+  currentAnn = key;
+  annEl.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+/* ── Hint toggle ── */
+function hint(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+
+/* ══════════════════════════════════════════
+   VOCABULARY DATA & RENDERING
+══════════════════════════════════════════ */
+var prefixes = [
+  { pre:'co-', meaning:'together; with', base:'operation', word:'cooperation', def:'"work together"',
+    ctx:'The Paris government made Vélib\u2019 bikes affordable for riders with the <mark>cooperation</mark> of a large advertising company.' },
+  { pre:'in-', meaning:'not', base:'expensive', word:'inexpensive', def:'"not expensive"',
+    ctx:'A one-day Vélib\u2019 pass costs just $2.15 — making the bike-sharing system very <mark>inexpensive</mark> for users.' },
+  { pre:'mis-', meaning:'wrong', base:'step', word:'misstep', def:'"wrong step"',
+    ctx:'Paris leaders planned carefully to avoid <mark>missteps</mark>.' },
+  { pre:'out-', meaning:'exceeding; away from', base:'dated', word:'outdated', def:'"away from today\'s style"',
+    ctx:'Leaders created an image of bicycles as a vehicle for the future rather than an <mark>outdated</mark> mode of transportation.' },
+  { pre:'pre-', meaning:'before', base:'paid', word:'prepaid', def:'"paid beforehand"',
+    ctx:'With this <mark>prepaid</mark> ticket, cyclists can have an unlimited number of 30-minute rides.' },
+  { pre:'re-', meaning:'again; back', base:'turn', word:'return', def:'"turn or go back"',
+    ctx:'The short distance allows cyclists to pick up and <mark>return</mark> their bikes easily.' },
+  { pre:'sub-', meaning:'under; below', base:'way', word:'subway', def:'"railroad that runs underground"',
+    ctx:'Vélib\u2019 planners selected convenient locations for bike stations near bus stops and <mark>subway</mark> entrances.' },
+  { pre:'un-', meaning:'not; opposite', base:'limited', word:'unlimited', def:'"not limited"',
+    ctx:'With this prepaid ticket, cyclists can have an <mark>unlimited</mark> number of 30-minute rides.' },
+];
+
+/* Build prefix table */
+var tbodyEl = document.getElementById('ptbody');
+prefixes.forEach(function(p, i) {
+  var tr = document.createElement('tr');
+  tr.id = 'prow-'+i;
+  tr.innerHTML = '<td><strong>'+p.pre+'</strong></td><td>'+p.meaning+'</td><td>'+p.base+'</td><td><strong>'+p.word+'</strong></td><td>'+p.def+'</td>';
+  tr.addEventListener('click', function(){ toggleCtx(i); });
+  tbodyEl.appendChild(tr);
+  var ctx = document.createElement('tr');
+  ctx.className = 'ctx-row';
+  ctx.id = 'ctx-'+i;
+  ctx.style.display = 'none';
+  ctx.innerHTML = '<td colspan="5">In context: '+p.ctx+'</td>';
+  tbodyEl.appendChild(ctx);
+});
+
+function toggleCtx(i) {
+  var row = document.getElementById('prow-'+i);
+  var ctx = document.getElementById('ctx-'+i);
+  var open = ctx.style.display !== 'none';
+  ctx.style.display = open ? 'none' : 'table-row';
+  row.className = open ? '' : 'open';
+}
+
+/* Practice 1 */
+var p1data = [
+  {pre:'co',base:'exist',ans:'coexist'},
+  {pre:'in',base:'escapable',ans:'inescapable'},
+  {pre:'mis',base:'understand',ans:'misunderstand'},
+  {pre:'out',base:'grow',ans:'outgrow'},
+  {pre:'pre',base:'existing',ans:'preexisting'},
+  {pre:'re',base:'adjust',ans:'readjust'},
+  {pre:'sub',base:'conscious',ans:'subconscious'},
+  {pre:'un',base:'involved',ans:'uninvolved'},
+];
+var p1El = document.getElementById('p1-rows');
+p1data.forEach(function(d,i){
+  var row = document.createElement('div');
+  row.className = 'prac-row';
+  row.innerHTML = '<label><strong>'+d.pre+'</strong> + '+d.base+' =</label><input type="text" id="p1i-'+i+'" placeholder="new word">';
+  p1El.appendChild(row);
+});
+function checkP1() {
+  p1data.forEach(function(d,i){
+    var inp = document.getElementById('p1i-'+i);
+    var val = inp.value.trim().toLowerCase();
+    inp.className = val === d.ans ? 'correct' : (val ? 'wrong' : '');
+    if (val !== d.ans && val) inp.title = 'Answer: '+d.ans;
+  });
+}
+
+/* Practice 2 – tap to match */
+var p2pairs = [
+  {pre:'co-',  meaning:'together; with'},
+  {pre:'in-',  meaning:'not'},
+  {pre:'mis-', meaning:'wrong'},
+  {pre:'out-', meaning:'exceeding; away from'},
+  {pre:'pre-', meaning:'before'},
+  {pre:'re-',  meaning:'again; back'},
+  {pre:'sub-', meaning:'under; below'},
+  {pre:'un-',  meaning:'not; opposite'},
+];
+var p2selected = null;
+
+function buildP2() {
+  var tilesEl = document.getElementById('p2-tiles');
+  tilesEl.innerHTML = '';
+  var dropsEl = document.getElementById('p2-drops');
+  dropsEl.innerHTML = '';
+
+  var shuffled = p2pairs.slice().sort(function(){ return Math.random()-.5; });
+  shuffled.forEach(function(pair){
+    var tile = document.createElement('div');
+    tile.className = 'drag-tile';
+    tile.textContent = pair.pre;
+    tile.dataset.pre = pair.pre;
+    tile.addEventListener('click', function(){
+      if (this.classList.contains('used')) return;
+      document.querySelectorAll('.drag-tile').forEach(function(t){ t.style.outline='none'; });
+      if (p2selected && p2selected.el === this) { p2selected = null; return; }
+      this.style.outline = '2px solid var(--gold)';
+      p2selected = {el: this, pre: pair.pre};
+    });
+    tilesEl.appendChild(tile);
+  });
+
+  p2pairs.forEach(function(pair){
+    var row = document.createElement('div');
+    row.className = 'drop-row';
+    var box = document.createElement('div');
+    box.className = 'drop-box';
+    box.textContent = '?';
+    box.dataset.meaning = pair.meaning;
+    box.dataset.correct = pair.pre;
+    box.addEventListener('click', function(){
+      if (!p2selected) return;
+      var isRight = p2selected.pre === this.dataset.correct;
+      this.textContent = p2selected.pre;
+      this.className = 'drop-box ' + (isRight ? 'correct' : 'wrong');
+      if (isRight) p2selected.el.classList.add('used');
+      p2selected.el.style.outline = 'none';
+      p2selected = null;
+    });
+    var label = document.createElement('span');
+    label.style.fontSize = '.83rem';
+    label.style.color = 'var(--muted)';
+    label.textContent = pair.meaning;
+    row.appendChild(box);
+    row.appendChild(label);
+    dropsEl.appendChild(row);
+  });
+}
+buildP2();
+function resetP2() { p2selected = null; buildP2(); }
+
+/* Practice 3 */
+var p3data = [
+  { sent:'Learning a second language helps people _____ with speakers of that language.', choices:['coexist','outperform','rebuild'], ans:'coexist' },
+  { sent:'Students who do not know the rules of citation may _____ sources without meaning to.', choices:['misunderstand','misspell','outperform'], ans:'misunderstand' },
+  { sent:'It is important to take _____ when cycling in heavy traffic.', choices:['precaution','subnormal','unaware'], ans:'precaution' },
+  { sent:'Many people are _____ of the health risks of sitting for long periods.', choices:['unaware','incapable','rebuild'], ans:'unaware' },
+  { sent:'After a natural disaster, communities often _____ damaged infrastructure quickly.', choices:['rebuild','outperform','coexist'], ans:'rebuild' },
+];
+var p3El = document.getElementById('p3-rows');
+p3data.forEach(function(d,i){
+  var div = document.createElement('div');
+  div.className = 'ctx-select';
+  var opts = d.choices.map(function(c){ return '<option value="'+c+'">'+c+'</option>'; }).join('');
+  div.innerHTML = '<label>'+d.sent+'</label><select id="p3s-'+i+'"><option value="">-- choose --</option>'+opts+'</select>';
+  p3El.appendChild(div);
+});
+function checkP3() {
+  p3data.forEach(function(d,i){
+    var sel = document.getElementById('p3s-'+i);
+    var val = sel.value;
+    sel.className = val === d.ans ? 'correct' : (val ? 'wrong' : '');
+  });
+}
+
+/* ══════════════════════════════════════════
+   TOPIC SENTENCE PRACTICE
+══════════════════════════════════════════ */
+var tsQ = [
+  {
+    id:'ts1',
+    choices:[
+      {txt:'The problem of not getting enough exercise has three basic causes.', correct:true},
+      {txt:'Getting enough exercise is a problem for many people.', correct:false},
+      {txt:'A lack of physical exercise can have negative effects on people\'s health.', correct:false},
+      {txt:'Playing sports is an excellent way to get exercise.', correct:false},
+    ]
+  },
+  {
+    id:'ts2',
+    choices:[
+      {txt:'There are several causes for the success of McDonald\'s.', correct:false},
+      {txt:'McDonald\'s changed how advertising is done.', correct:false},
+      {txt:'Hamburgers are popular around the world because of McDonald\'s.', correct:false},
+      {txt:'McDonald\'s has had significant and widespread effects.', correct:true},
+    ]
+  }
+];
+
+tsQ.forEach(function(q){
+  var el = document.getElementById(q.id);
+  q.choices.forEach(function(c,i){
+    var labels = ['a','b','c','d'];
+    var btn = document.createElement('div');
+    btn.className = 'ts-choice';
+    btn.innerHTML = '<span class="choice-label">'+labels[i]+'.</span><span>'+c.txt+'</span>';
+    btn.addEventListener('click', function(){
+      if (el.dataset.answered) return;
+      el.dataset.answered = '1';
+      btn.className = 'ts-choice ' + (c.correct ? 'correct' : 'wrong');
+      if (!c.correct) {
+        q.choices.forEach(function(cc,ii){
+          if (cc.correct) el.children[ii].className = 'ts-choice correct';
+        });
+      }
+    });
+    el.appendChild(btn);
+  });
+});
+
+/* ══════════════════════════════════════════
+   PRACTICE QUIZ
+══════════════════════════════════════════ */
+var quizData = [
+  {
+    q:'Which sentence is the best topic sentence for a causes paragraph about online banking?',
+    opts:[
+      'Online banking has many advantages.',
+      'There are three main reasons why online banking has become so popular.',
+      'Online banking is safe and easy to use.',
+      'More and more people are using online banking every year.',
+    ],
+    ans:1,
+    fb:'Option B names the topic (online banking), signals the focus (reasons = causes), and previews the number of main points (three).'
+  },
+  {
+    q:'Which transition signal best introduces an effect?',
+    opts:['Because','Since','As a result,','Due to'],
+    ans:2,
+    fb:'"As a result," is a sentence connector that introduces an effect. The others (because, since, due to) introduce causes.'
+  },
+  {
+    q:'In "The Effects of Bike Sharing in Paris," how are the three effects organized?',
+    opts:[
+      'In time order',
+      'From least to most important',
+      'From most obvious to least obvious',
+      'In alphabetical order',
+    ],
+    ans:2,
+    fb:'The writer begins with "the most obvious benefit" (physical activity) and moves toward less obvious effects (socializing). This is most-to-least-obvious order.'
+  },
+  {
+    q:'What does the concluding sentence of "What Paved the Way for Vélib\'s Success?" do?',
+    opts:[
+      'Makes a prediction about the future',
+      'Gives the writer\'s opinion',
+      'Summarizes the three main causes',
+      'Restates only the topic',
+    ],
+    ans:2,
+    fb:'"All in all, Vélib\u2019 has succeeded as a result of thorough planning, creative financing, and powerful marketing" — it summarizes all three causes in parallel form (Strategy 2).'
+  },
+  {
+    q:'Which paragraph structure focuses on why something happened?',
+    opts:['Effects paragraph','Causes paragraph','Summary paragraph','Comparison paragraph'],
+    ans:1,
+    fb:'A causes paragraph answers the question "Why did this happen?" An effects paragraph answers "What happened as a result?"'
+  },
+  {
+    q:'A student writes: "Hybrid cars are popular." What is wrong with this topic sentence for a causes paragraph?',
+    opts:[
+      'It is too specific.',
+      'It does not name the topic.',
+      'It does not signal causes or say how many main points there are.',
+      'It uses the wrong tense.',
+    ],
+    ans:2,
+    fb:'A good topic sentence must signal the focus (causes/effects) and ideally indicate how many main points will follow. This sentence does neither.'
+  },
+];
+
+var qEl = document.getElementById('quiz-items');
+quizData.forEach(function(item, qi){
+  var div = document.createElement('div');
+  div.className = 'quiz-item';
+  var p = document.createElement('p');
+  p.innerHTML = '<strong>Q'+(qi+1)+'.</strong> '+item.q;
+  div.appendChild(p);
+  var opts = document.createElement('div');
+  opts.className = 'quiz-opts';
+  var labels = ['A','B','C','D'];
+  item.opts.forEach(function(o, oi){
+    var btn = document.createElement('div');
+    btn.className = 'qopt';
+    btn.innerHTML = '<span class="ql">'+labels[oi]+'</span><span>'+o+'</span>';
+    btn.addEventListener('click', function(){
+      if (div.dataset.done) return;
+      div.dataset.done = '1';
+      btn.className = 'qopt ' + (oi===item.ans ? 'correct' : 'wrong');
+      if (oi !== item.ans) opts.children[item.ans].className = 'qopt correct';
+      fb.classList.add('open');
+    });
+    opts.appendChild(btn);
+  });
+  div.appendChild(opts);
+  var fb = document.createElement('div');
+  fb.className = 'qfb';
+  fb.textContent = item.fb;
+  div.appendChild(fb);
+  qEl.appendChild(div);
+});
+</script>
+</body>
+</html>
